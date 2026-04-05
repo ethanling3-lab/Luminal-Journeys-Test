@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enquire — Luminal Journeys</title>
+  <meta name="description" content="Tell Ethan what you're looking for. Small-group journeys to Tibet and beyond." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: '#1A1F3A', 'navy-deep': '#111524', gold: '#C9A96E', cream: '#F5F0E8' },
+          fontFamily: { display: ['"Cormorant Garamond"', 'Georgia', 'serif'], body: ['Inter', 'system-ui', 'sans-serif'], 'cn-display': ['"Noto Serif SC"', '"PingFang SC"', 'serif'], 'cn-body': ['"Noto Sans SC"', '"PingFang SC"', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #1A1F3A; color: #F5F0E8; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .lang-en .cn-only { display: none !important; }
+    .lang-cn .en-only { display: none !important; }
+    .lang-cn body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; }
+    .lang-cn .cn-body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; }
+    .grain::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #111524; } ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 2px; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-cn-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+    .lang-cn .font-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+
+    /* Nav */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s ease; }
+    #navbar.scrolled { background: rgba(17,21,36,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; text-decoration: none; }
+    .nav-wordmark span { color: #C9A96E; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-link { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,240,232,0.7); text-decoration: none; position: relative; transition: color 0.2s ease; }
+    .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: #C9A96E; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+    .nav-link:hover { color: #F5F0E8; } .nav-link:hover::after { transform: scaleX(1); }
+    .lang-toggle { display: flex; align-items: center; font-size: 0.65rem; letter-spacing: 0.12em; border: 1px solid rgba(201,169,110,0.35); border-radius: 2px; overflow: hidden; }
+    .lang-btn { padding: 4px 10px; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); background: transparent; border: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .lang-btn.active { color: #1A1F3A; background: #C9A96E; }
+    .lang-btn:hover:not(.active) { color: #F5F0E8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: #F5F0E8; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-nav { position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(17,21,36,0.97); z-index: 49; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; transform: translateY(-110%); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease; }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; }
+    .mobile-nav-link { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 400; color: rgba(245,240,232,0.85); text-decoration: none; transition: color 0.2s; }
+    .mobile-nav-link:hover { color: #C9A96E; }
+
+    /* Page layout */
+    .page-wrap { max-width: 1100px; margin: 0 auto; padding: 10rem 2rem 6rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+
+    /* Form */
+    .form-group { margin-bottom: 2rem; }
+    .form-label { display: block; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(201,169,110,0.7); margin-bottom: 0.6rem; }
+    .form-input, .form-select, .form-textarea {
+      display: block; width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.2);
+      color: #F5F0E8;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      padding: 0.9rem 1.1rem;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(201,169,110,0.6); background: rgba(255,255,255,0.06); }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(245,240,232,0.25); }
+    .form-select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A96E' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .form-select option { background: #1A1F3A; color: #F5F0E8; }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-hint { font-size: 0.72rem; color: rgba(245,240,232,0.28); margin-top: 0.4rem; line-height: 1.5; }
+
+    /* Submit button */
+    .btn-submit { display: inline-block; padding: 15px 40px; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #1A1F3A; background: #C9A96E; border: none; cursor: pointer; position: relative; overflow: hidden; transition: color 0.3s; box-shadow: 0 4px 20px rgba(201,169,110,0.25); width: 100%; }
+    .btn-submit::before { content: ''; position: absolute; inset: 0; background: #D9BC8A; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .btn-submit:hover { color: #111524; } .btn-submit:hover::before { transform: scaleX(1); }
+    .btn-submit span { position: relative; z-index: 1; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-submit.loading::after { content: ''; position: absolute; width: 16px; height: 16px; border: 2px solid rgba(26,31,58,0.3); border-top-color: #1A1F3A; border-radius: 50%; animation: spin 0.7s linear infinite; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 2; }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    /* Footer */
+    footer { background: #0D1020; border-top: 1px solid rgba(201,169,110,0.1); padding: 3rem 2rem; }
+    .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; margin-bottom: 0.4rem; }
+    .footer-sub { font-size: 0.72rem; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; }
+    .footer-link { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: #C9A96E; }
+
+    @media (max-width: 900px) { .page-wrap { grid-template-columns: 1fr; gap: 3rem; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } .page-wrap { padding: 8rem 1.25rem 4rem; } }
+    @media (min-width: 769px) { .mobile-nav { display: none !important; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body class="grain">
+
+  <!-- NAV -->
+  <nav id="navbar" class="scrolled">
+    <a href="/" class="nav-wordmark">Luminal <span>Journeys</span></a>
+    <div class="nav-links">
+      <a href="/journey/tibet-2026" class="nav-link en-only">Journey</a>
+      <a href="/journey/tibet-2026" class="nav-link cn-only cn-body">旅程</a>
+      <a href="/about" class="nav-link en-only">About</a>
+      <a href="/about" class="nav-link cn-only cn-body">关于</a>
+      <a href="/enquire" class="nav-link en-only" style="color:#F5F0E8;">Enquire</a>
+      <a href="/enquire" class="nav-link cn-only cn-body" style="color:#F5F0E8;">咨询</a>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button class="lang-btn" id="btn-cn" onclick="setLang('cn')" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="/journey/tibet-2026" class="mobile-nav-link en-only" onclick="closeMobile()">Journey</a>
+    <a href="/journey/tibet-2026" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">旅程</a>
+    <a href="/about" class="mobile-nav-link en-only" onclick="closeMobile()">About</a>
+    <a href="/about" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">关于</a>
+    <a href="/enquire" class="mobile-nav-link en-only" onclick="closeMobile()">Enquire</a>
+    <a href="/enquire" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">咨询</a>
+    <div class="lang-toggle" style="margin-top:1rem;" role="group">
+      <button class="lang-btn active" onclick="setLang('en')" id="mob-btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('cn')" id="mob-btn-cn">中文</button>
+    </div>
+  </div>
+
+
+  <!-- MAIN -->
+  <main>
+    <div class="page-wrap">
+
+      <!-- Left: Intro -->
+      <div>
+        <p style="font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.2s ease forwards;" class="en-only">Enquire</p>
+        <p style="font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.2s ease forwards; font-family:'Noto Sans SC',sans-serif;" class="cn-only">咨询</p>
+        <h1 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2.2rem,5vw,3.8rem); font-weight:400; font-style:italic; line-height:1.1; letter-spacing:-0.03em; color:#F5F0E8; margin-bottom:1.5rem; opacity:0; animation:fadeUp 0.9s 0.35s ease forwards;" class="en-only">
+          Tell me what you're looking for.
+        </h1>
+        <h1 style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:400; font-style:normal; line-height:1.2; letter-spacing:0.02em; color:#F5F0E8; margin-bottom:1.5rem; opacity:0; animation:fadeUp 0.9s 0.35s ease forwards;" class="cn-only">
+          告诉我您在寻找什么。
+        </h1>
+        <p style="font-size:0.88rem; color:rgba(245,240,232,0.5); line-height:1.8; margin-bottom:2rem; opacity:0; animation:fadeUp 0.9s 0.5s ease forwards;" class="en-only">
+          There is no form with a hundred fields. Just a few details and a few words about what draws you here. I read every enquiry personally and respond within 24 hours.
+        </p>
+        <p style="font-size:0.85rem; color:rgba(245,240,232,0.5); line-height:1.9; margin-bottom:2rem; letter-spacing:0.02em; font-family:'Noto Sans SC',sans-serif; opacity:0; animation:fadeUp 0.9s 0.5s ease forwards;" class="cn-only">
+          不需要填写繁琐的表格。只需几项基本信息，以及几句关于您为何来到这里的话。每一封咨询我都亲自阅读，并在24小时内回复。
+        </p>
+
+        <!-- Reassurances -->
+        <div style="opacity:0; animation:fadeUp 0.9s 0.65s ease forwards; margin-top:2.5rem; display:flex; flex-direction:column; gap:1.25rem;">
+          <div style="display:flex; gap:1rem; align-items:flex-start;">
+            <span style="display:block; width:1px; height:32px; background:rgba(201,169,110,0.4); margin-top:4px; flex-shrink:0;"></span>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7;" class="en-only">No commitment required. This is a conversation, not a booking.</p>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">无需任何承诺。这是一次对话，不是预订。</p>
+          </div>
+          <div style="display:flex; gap:1rem; align-items:flex-start;">
+            <span style="display:block; width:1px; height:32px; background:rgba(201,169,110,0.4); margin-top:4px; flex-shrink:0;"></span>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7;" class="en-only">If it seems like a fit, I'll reach out to arrange a brief call — not to sell you anything, but to understand whether this journey is right for you.</p>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">如果初步判断合适，我会联系您安排一次简短通话——不是为了推销，而是了解这段旅程是否真的适合您。</p>
+          </div>
+          <div style="display:flex; gap:1rem; align-items:flex-start;">
+            <span style="display:block; width:1px; height:32px; background:rgba(201,169,110,0.4); margin-top:4px; flex-shrink:0;"></span>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7;" class="en-only">Your details are not shared, sold, or used for anything other than responding to you.</p>
+            <p style="font-size:0.82rem; color:rgba(245,240,232,0.45); line-height:1.7; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">您的信息不会被分享、出售或用于回复您以外的任何目的。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div style="opacity:0; animation:fadeUp 0.9s 0.4s ease forwards;">
+        <form
+          id="enquiry-form"
+          method="POST"
+          action="https://n8n.yourdomain.com/webhook/luminal-enquiry"
+          novalidate
+        >
+
+          <div class="form-group">
+            <label for="full_name" class="form-label en-only">Full name *</label>
+            <label for="full_name" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">姓名 *</label>
+            <input type="text" id="full_name" name="full_name" class="form-input" required autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label en-only">Email address *</label>
+            <label for="email" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">电子邮件 *</label>
+            <input type="email" id="email" name="email" class="form-input" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="form-label en-only">Phone or WhatsApp (preferred)</label>
+            <label for="phone" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">手机或 WhatsApp（推荐）</label>
+            <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel" />
+            <p class="form-hint en-only">Ethan will likely reply via WhatsApp first.</p>
+            <p class="form-hint cn-only cn-body" style="letter-spacing:0.02em;">Ethan通常会先通过WhatsApp回复。</p>
+          </div>
+
+          <div class="form-group">
+            <label for="trip_interest" class="form-label en-only">Which journey interests you? *</label>
+            <label for="trip_interest" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">您对哪段旅程感兴趣？*</label>
+            <select id="trip_interest" name="trip_interest" class="form-select" required>
+              <option value="" disabled selected class="en-only">Select one</option>
+              <option value="" disabled selected class="cn-only">请选择</option>
+              <option value="Tibet 2026" class="en-only">Tibet 2026: The Inner Ascent</option>
+              <option value="Tibet 2026" class="cn-only">西藏 2026：内心的攀升</option>
+              <option value="Future journeys" class="en-only">Tell me what's coming next</option>
+              <option value="Future journeys" class="cn-only">告诉我接下来会有什么</option>
+              <option value="Open" class="en-only">Open — I'd love to talk</option>
+              <option value="Open" class="cn-only">开放式——我想聊聊</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="how_heard" class="form-label en-only">How did you hear about us?</label>
+            <label for="how_heard" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">您如何得知我们？</label>
+            <select id="how_heard" name="how_heard" class="form-select">
+              <option value="" disabled selected class="en-only">Optional</option>
+              <option value="" disabled selected class="cn-only">可选填</option>
+              <option value="Personal referral" class="en-only">Personal referral</option>
+              <option value="Personal referral" class="cn-only">个人推荐</option>
+              <option value="Xiaohongshu" class="en-only">Xiaohongshu / RedNote</option>
+              <option value="Xiaohongshu" class="cn-only">小红书</option>
+              <option value="Instagram">Instagram</option>
+              <option value="WeChat" class="en-only">WeChat</option>
+              <option value="WeChat" class="cn-only">微信</option>
+              <option value="Other" class="en-only">Other</option>
+              <option value="Other" class="cn-only">其他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="form-label en-only">A few words about what you're looking for</label>
+            <label for="message" class="form-label cn-only cn-body" style="letter-spacing:0.06em;">简单说说您在寻找什么</label>
+            <textarea id="message" name="message" class="form-textarea" rows="5"></textarea>
+            <p class="form-hint en-only">No need to be formal — just share what's drawing you to this.</p>
+            <p class="form-hint cn-only cn-body" style="letter-spacing:0.02em;">无需正式措辞——只需分享是什么吸引您来到这里。</p>
+          </div>
+
+          <div id="form-error" style="display:none; padding:0.9rem 1rem; border:1px solid rgba(200,80,80,0.4); background:rgba(200,80,80,0.06); font-size:0.82rem; color:rgba(245,240,232,0.6); margin-bottom:1.5rem; line-height:1.6;"></div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="en-only">Send enquiry</span>
+            <span class="cn-only cn-body">发送咨询</span>
+          </button>
+
+          <p style="font-size:0.7rem; color:rgba(245,240,232,0.25); margin-top:1.25rem; line-height:1.6;" class="en-only">
+            By submitting this form you agree to our <a href="/privacy" style="color:rgba(201,169,110,0.5); text-decoration:none;">Privacy Policy</a>. Your details will not be shared or used for any purpose other than responding to your enquiry.
+          </p>
+          <p style="font-size:0.7rem; color:rgba(245,240,232,0.25); margin-top:1.25rem; line-height:1.7; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">
+            提交此表格即表示您同意我们的<a href="/privacy" style="color:rgba(201,169,110,0.5); text-decoration:none;">隐私政策</a>。您的信息仅用于回复咨询，不会被共享或挪作他用。
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:1100px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2rem;">
+      <div>
+        <p class="footer-brand">Luminal Journeys</p>
+        <p class="footer-sub en-only">A division of Blue Miracle Inspiration Pte Ltd · Singapore</p>
+        <p class="footer-sub cn-only cn-body" style="letter-spacing:0.04em;">流明之旅 · Blue Miracle Inspiration Pte Ltd · 新加坡</p>
+      </div>
+      <nav aria-label="Footer navigation" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+        <a href="/" class="footer-link en-only">Home</a>
+        <a href="/" class="footer-link cn-only cn-body">首页</a>
+        <a href="/journey/tibet-2026" class="footer-link en-only">Tibet 2026</a>
+        <a href="/journey/tibet-2026" class="footer-link cn-only cn-body">西藏 2026</a>
+        <a href="/about" class="footer-link en-only">About</a>
+        <a href="/about" class="footer-link cn-only cn-body">关于</a>
+        <a href="/privacy" class="footer-link en-only">Privacy</a>
+        <a href="/privacy" class="footer-link cn-only cn-body">隐私政策</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement
+      html.className = 'lang-' + lang
+      document.querySelectorAll('[id^="btn-en"], [id^="mob-btn-en"]').forEach(b => { b.classList.toggle('active', lang === 'en'); b.setAttribute('aria-pressed', lang === 'en'); })
+      document.querySelectorAll('[id^="btn-cn"], [id^="mob-btn-cn"]').forEach(b => { b.classList.toggle('active', lang === 'cn'); b.setAttribute('aria-pressed', lang === 'cn'); })
+      try { localStorage.setItem('lj-lang', lang) } catch(e) {}
+    }
+    try { const saved = localStorage.getItem('lj-lang'); if (saved === 'cn') setLang('cn'); } catch(e) {}
+    const navbar = document.getElementById('navbar')
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40) }, { passive: true })
+    const hamburger = document.getElementById('hamburger')
+    const mobileNav = document.getElementById('mobile-nav')
+    function closeMobile() { hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); mobileNav.classList.remove('open'); mobileNav.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    hamburger.addEventListener('click', () => { const isOpen = hamburger.classList.toggle('open'); hamburger.setAttribute('aria-expanded', isOpen); mobileNav.classList.toggle('open', isOpen); mobileNav.setAttribute('aria-hidden', !isOpen); document.body.style.overflow = isOpen ? 'hidden' : ''; })
+
+    // Form submission
+    const form = document.getElementById('enquiry-form')
+    const submitBtn = document.getElementById('submit-btn')
+    const errorBox = document.getElementById('form-error')
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      errorBox.style.display = 'none'
+
+      const name = form.full_name.value.trim()
+      const email = form.email.value.trim()
+      const trip = form.trip_interest.value
+
+      if (!name || !email || !trip) {
+        const isEn = document.documentElement.className === 'lang-en'
+        errorBox.textContent = isEn
+          ? 'Please fill in your name, email, and journey interest.'
+          : '请填写姓名、电子邮件和感兴趣的旅程。'
+        errorBox.style.display = 'block'
+        return
+      }
+
+      submitBtn.disabled = true
+      submitBtn.classList.add('loading')
+
+      const data = {
+        full_name: name,
+        email: email,
+        phone: form.phone.value.trim(),
+        trip_interest: trip,
+        how_heard: form.how_heard.value,
+        message: form.message.value.trim(),
+        submitted_at: new Date().toISOString(),
+        language: document.documentElement.className === 'lang-cn' ? 'zh' : 'en'
+      }
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        })
+        if (res.ok || res.status === 200) {
+          window.location.href = '/thank-you/'
+        } else {
+          throw new Error('Server error')
+        }
+      } catch (err) {
+        submitBtn.disabled = false
+        submitBtn.classList.remove('loading')
+        const isEn = document.documentElement.className === 'lang-en'
+        errorBox.textContent = isEn
+          ? 'Something went wrong. Please try again, or email ethan@luminaljourneyscom directly.'
+          : '出现了问题。请再试一次，或直接发邮件至 ethan@luminaljourneyscom。'
+        errorBox.style.display = 'block'
+      }
+    })
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Luminal Journeys</title>
+  <meta name="description" content="Ethan Ling founded Luminal Journeys to offer something that didn't exist: small-group curated journeys to Tibet, led personally by the founder." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: '#1A1F3A', 'navy-light': '#252B4A', 'navy-deep': '#111524', gold: '#C9A96E', 'gold-light': '#D9BC8A', cream: '#F5F0E8', sage: '#7A8C7E' },
+          fontFamily: { display: ['"Cormorant Garamond"', 'Georgia', 'serif'], body: ['Inter', 'system-ui', 'sans-serif'], 'cn-display': ['"Noto Serif SC"', '"PingFang SC"', 'serif'], 'cn-body': ['"Noto Sans SC"', '"PingFang SC"', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #1A1F3A; color: #F5F0E8; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .lang-en .cn-only { display: none !important; }
+    .lang-cn .en-only { display: none !important; }
+    .lang-cn body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; }
+    .lang-cn .cn-body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; }
+    .grain::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #111524; } ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 2px; }
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-cn-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+    .lang-cn .font-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+    .gold-rule { display: block; width: 40px; height: 1px; background: #C9A96E; opacity: 0.7; }
+    .gold-rule-wide { display: block; width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent); }
+
+    /* Nav */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s ease, backdrop-filter 0.4s ease; }
+    #navbar.scrolled { background: rgba(17,21,36,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; text-decoration: none; }
+    .nav-wordmark span { color: #C9A96E; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-link { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,240,232,0.7); text-decoration: none; position: relative; transition: color 0.2s ease; }
+    .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: #C9A96E; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+    .nav-link:hover { color: #F5F0E8; } .nav-link:hover::after { transform: scaleX(1); }
+    .lang-toggle { display: flex; align-items: center; font-size: 0.65rem; letter-spacing: 0.12em; border: 1px solid rgba(201,169,110,0.35); border-radius: 2px; overflow: hidden; }
+    .lang-btn { padding: 4px 10px; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); background: transparent; border: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .lang-btn.active { color: #1A1F3A; background: #C9A96E; }
+    .lang-btn:hover:not(.active) { color: #F5F0E8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: #F5F0E8; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-nav { position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(17,21,36,0.97); z-index: 49; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; transform: translateY(-110%); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease; }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; }
+    .mobile-nav-link { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 400; color: rgba(245,240,232,0.85); text-decoration: none; transition: color 0.2s; }
+    .mobile-nav-link:hover { color: #C9A96E; }
+
+    /* Page */
+    .page-header { padding: 11rem 2rem 5rem; max-width: 1100px; margin: 0 auto; }
+    .section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A96E; margin-bottom: 1.5rem; }
+    .section-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; color: #F5F0E8; margin-bottom: 2rem; }
+    .section-h2 em { font-style: italic; color: #C9A96E; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+
+    /* Prose layout */
+    .prose-grid { display: grid; grid-template-columns: 340px 1fr; gap: 6rem; align-items: start; }
+    .prose-body p { font-size: 0.95rem; color: rgba(245,240,232,0.65); line-height: 1.85; margin-bottom: 1.5rem; }
+    .prose-body p:last-child { margin-bottom: 0; }
+
+    /* Founder image */
+    .founder-img-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; background: linear-gradient(160deg, #1e2a30 0%, #1a2545 50%, #111524 100%); }
+    .founder-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) contrast(1.05); }
+    .founder-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,21,36,0.5) 0%, transparent 60%), linear-gradient(135deg, rgba(201,169,110,0.07) 0%, transparent 70%); }
+    .founder-accent { position: absolute; top: -1px; left: -1px; width: 40px; height: 40px; border-top: 2px solid #C9A96E; border-left: 2px solid #C9A96E; }
+    .founder-accent-br { position: absolute; bottom: -1px; right: -1px; width: 40px; height: 40px; border-bottom: 2px solid #C9A96E; border-right: 2px solid #C9A96E; }
+
+    /* Buttons */
+    .btn-primary { display: inline-block; padding: 14px 36px; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #1A1F3A; background: #C9A96E; border: none; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; transition: color 0.3s, background 0.3s; box-shadow: 0 4px 20px rgba(201,169,110,0.25); }
+    .btn-primary::before { content: ''; position: absolute; inset: 0; background: #D9BC8A; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .btn-primary:hover { color: #111524; } .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .arrow { display: inline-block; margin-left: 8px; transition: transform 0.25s; }
+    a:hover .arrow { transform: translateX(4px); }
+
+    /* Bottom CTA */
+    .bottom-cta { background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,169,110,0.06) 0%, transparent 70%), #111524; border-top: 1px solid rgba(201,169,110,0.1); }
+    .cta-heading { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 400; font-style: italic; letter-spacing: -0.03em; line-height: 1.1; color: #F5F0E8; margin-bottom: 1.5rem; }
+
+    /* Footer */
+    footer { background: #0D1020; border-top: 1px solid rgba(201,169,110,0.1); padding: 3rem 2rem; }
+    .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; margin-bottom: 0.4rem; }
+    .footer-sub { font-size: 0.72rem; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; }
+    .footer-link { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: #C9A96E; }
+
+    @media (max-width: 900px) { .prose-grid { grid-template-columns: 1fr; gap: 3rem; } .founder-img-wrap { aspect-ratio: 4/3; } }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } .section { padding: 4rem 1.25rem; } .page-header { padding: 9rem 1.25rem 4rem; } }
+    @media (min-width: 769px) { .mobile-nav { display: none !important; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body class="grain">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="/" class="nav-wordmark">Luminal <span>Journeys</span></a>
+    <div class="nav-links">
+      <a href="/journey/tibet-2026" class="nav-link en-only">Journey</a>
+      <a href="/journey/tibet-2026" class="nav-link cn-only cn-body">旅程</a>
+      <a href="/about" class="nav-link en-only" style="color:#F5F0E8;">About</a>
+      <a href="/about" class="nav-link cn-only cn-body" style="color:#F5F0E8;">关于</a>
+      <a href="/enquire" class="nav-link en-only">Enquire</a>
+      <a href="/enquire" class="nav-link cn-only cn-body">咨询</a>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button class="lang-btn" id="btn-cn" onclick="setLang('cn')" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="/journey/tibet-2026" class="mobile-nav-link en-only" onclick="closeMobile()">Journey</a>
+    <a href="/journey/tibet-2026" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">旅程</a>
+    <a href="/about" class="mobile-nav-link en-only" onclick="closeMobile()">About</a>
+    <a href="/about" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">关于</a>
+    <a href="/enquire" class="mobile-nav-link en-only" onclick="closeMobile()">Enquire</a>
+    <a href="/enquire" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">咨询</a>
+    <div class="lang-toggle" style="margin-top:1rem;" role="group">
+      <button class="lang-btn active" onclick="setLang('en')" id="mob-btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('cn')" id="mob-btn-cn">中文</button>
+    </div>
+  </div>
+
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p style="font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.3s ease forwards;" class="en-only">Luminal Journeys · The Director</p>
+    <p style="font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.3s ease forwards; font-family:'Noto Sans SC',sans-serif;" class="cn-only">流明之旅 · 策划者</p>
+    <h1 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(3rem,6vw,5rem); font-weight:400; font-style:italic; line-height:1.1; letter-spacing:-0.03em; color:#F5F0E8; opacity:0; animation:fadeUp 0.9s 0.5s ease forwards;" class="en-only">
+      Ethan Ling.
+    </h1>
+    <h1 style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:clamp(2.5rem,5vw,4rem); font-weight:400; font-style:normal; line-height:1.2; letter-spacing:0.02em; color:#F5F0E8; opacity:0; animation:fadeUp 0.9s 0.5s ease forwards;" class="cn-only">
+      Ethan Ling。
+    </h1>
+  </div>
+
+
+  <!-- SECTION 1: THE FOUNDER -->
+  <section class="section" style="padding-top:0;" aria-labelledby="about-h1">
+    <div class="section-inner">
+      <div class="prose-grid">
+
+        <!-- Image -->
+        <div class="founder-img-wrap reveal">
+          <img
+            src="https://image.pollinations.ai/prompt/man+standing+tibet+monastery+courtyard+candid+documentary+travel+photography+natural+light+moody?width=600&height=800&nologo=true&model=flux"
+            alt="Ethan Ling — Director, Luminal Journeys"
+            loading="eager"
+          />
+          <div class="founder-img-overlay"></div>
+          <div class="founder-accent" aria-hidden="true"></div>
+          <div class="founder-accent-br" aria-hidden="true"></div>
+        </div>
+
+        <!-- Text -->
+        <div class="prose-body">
+          <div class="reveal">
+            <p class="section-label en-only">The story</p>
+            <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">背后的故事</p>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <p class="en-only">
+              I've been travelling to Tibet since 2018. Not as a tourist — or not only — but as someone who found something there and kept returning to understand what it was.
+            </p>
+            <p class="cn-only cn-body">
+              自2018年起，我便开始前往西藏。不仅仅是作为游客——而是作为一个在那里发现了某种东西、并不断返回试图理解它的人。
+            </p>
+            <p class="en-only">
+              Over time, the trips became more deliberate. I started going with smaller groups, staying longer in places that most itineraries rush through, working with a ground team whose relationships I'd spent years building. The access this created — to monastery spaces, to people, to the quality of silence that altitude and remoteness produce — was not something I could find through any existing operator.
+            </p>
+            <p class="cn-only cn-body">
+              慢慢地，这些旅程变得更有目的性。我开始带领更小的团队，在大多数行程匆匆略过的地方多停留，与我花了多年建立关系的地面团队合作。这所创造的通道——进入寺院空间、接触当地人、体验高海拔和偏远所带来的那种寂静——是我从任何现有旅行社那里都找不到的。
+            </p>
+            <p class="en-only">
+              I am Singaporean. I am not a professional travel guide. I am a person who travels carefully and builds relationships slowly, and who believes that the right journey at the right time can change how someone thinks about their life.
+            </p>
+            <p class="cn-only cn-body">
+              我是新加坡人。我不是专业的旅行向导。我是一个谨慎旅行、缓慢建立关系的人，并且相信在正确的时间踏上正确的旅程，可以改变一个人对自己生活的看法。
+            </p>
+            <p class="en-only">
+              That is what I am offering.
+            </p>
+            <p class="cn-only cn-body">
+              这就是我所提供的。
+            </p>
+            <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-style:italic; color:#C9A96E; margin-top:2rem; margin-bottom:0;" class="en-only">— Ethan Ling, Director</p>
+            <p style="font-family:'Noto Serif SC',serif; font-size:1.15rem; font-style:normal; color:#C9A96E; margin-top:2rem; margin-bottom:0; letter-spacing:0.02em;" class="cn-only">— Ethan Ling，流明之旅 创始人</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- SECTION 2: WHY 10 PEOPLE -->
+  <section class="section" aria-labelledby="size-heading">
+    <div class="section-inner" style="max-width:820px;">
+      <div class="reveal">
+        <p class="section-label en-only">The group</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">关于团队规模</p>
+        <h2 class="section-h2 en-only" id="size-heading">Why 10 people, maximum.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="size-heading-cn" style="font-style:normal; letter-spacing:0.02em;">为什么最多10人。</h2>
+      </div>
+      <div class="prose-body reveal reveal-delay-1">
+        <p class="en-only">
+          The group cap is not a marketing strategy. It is the thing that makes everything else possible.
+        </p>
+        <p class="cn-only cn-body">
+          人数上限不是营销策略。它是使其他一切成为可能的前提。
+        </p>
+        <p class="en-only">
+          At 10 people, we move differently. We get access that tour groups cannot — because a monastery willing to allow 10 quiet visitors is not willing to allow 40. We eat at the same table. We are still together when the lights go out, and together when the light returns.
+        </p>
+        <p class="cn-only cn-body">
+          10个人，我们移动的方式不同。我们能获得团体旅游无法触及的通道——因为一座愿意接待10位安静访客的寺院，不会接待40位。我们坐在同一张桌子旁吃饭。当灯熄灭时我们还在一起，当天光再现时依然如此。
+        </p>
+        <p class="en-only">
+          The group dynamic on a journey like this is one of the things I watch most carefully. The people who come tend to share an orientation — not a background, not a belief system, but a sense that there is something they have not yet found. They are usually surprised by each other.
+        </p>
+        <p class="cn-only cn-body">
+          这类旅程中的团体氛围，是我最用心观察的事情之一。参与者往往有着共同的取向——不是相同的背景或信仰体系，而是一种感知：有某些东西是他们还未找到的。他们通常会对彼此感到惊喜。
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- SECTION 3: WHAT CURATION MEANS -->
+  <section class="section" aria-labelledby="curation-heading">
+    <div class="section-inner" style="max-width:820px;">
+      <div class="reveal">
+        <p class="section-label en-only">The work</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">策划的含义</p>
+        <h2 class="section-h2 en-only" id="curation-heading">What curation actually means.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="curation-heading-cn" style="font-style:normal; letter-spacing:0.02em;">策划，到底意味着什么。</h2>
+      </div>
+      <div class="prose-body reveal reveal-delay-1">
+        <p class="en-only">
+          I use the word "curated" because I cannot think of a better one, even though it has been overused to meaninglessness.
+        </p>
+        <p class="cn-only cn-body">
+          我使用"策划"这个词，因为找不到更好的替代，尽管它已被过度使用到失去了意义。
+        </p>
+        <p class="en-only">
+          What I mean by it: I only design journeys I would attend myself. I only take groups to places I have been. I only work with ground teams I trust. I only cap the group at a size that allows genuine experience.
+        </p>
+        <p class="cn-only cn-body">
+          我所指的是：我只设计我自己愿意参与的旅程。我只带团前往我亲身到访过的地方。我只与我信任的地面团队合作。我只将团队规模控制在能带来真实体验的人数之内。
+        </p>
+        <p class="en-only">
+          What I don't mean: every element is scripted. The most important moments on these journeys are not planned. They happen because the conditions for them were created — the right place, the right number of people, the right pace, the right quality of attention.
+        </p>
+        <p class="cn-only cn-body">
+          我不是指：每个环节都经过预先编排。这些旅程中最重要的时刻是无法计划的。它们的发生，是因为创造了合适的条件——正确的地方、合适的人数、恰当的节奏、高质量的专注力。
+        </p>
+        <p class="en-only">
+          My job is to create those conditions. What happens inside them belongs to each person in the group.
+        </p>
+        <p class="cn-only cn-body">
+          我的工作是创造这些条件。在其中发生的一切，属于团队中的每一个人。
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- SECTION 4: ABOUT THE BRAND -->
+  <section class="section" aria-labelledby="brand-heading">
+    <div class="section-inner" style="max-width:820px;">
+      <div class="reveal">
+        <p class="section-label en-only">The brand</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">关于品牌</p>
+        <h2 class="section-h2 en-only" id="brand-heading">About Luminal Journeys.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="brand-heading-cn" style="font-style:normal; letter-spacing:0.02em;">关于流明之旅。</h2>
+      </div>
+      <div class="prose-body reveal reveal-delay-1">
+        <p class="en-only">
+          Luminal Journeys is a small-group curated journey brand based in Singapore, operating under Blue Miracle Inspiration Pte Ltd.
+        </p>
+        <p class="cn-only cn-body">
+          流明之旅是一个以新加坡为基地的小团策划旅程品牌，隶属于Blue Miracle Inspiration Pte Ltd旗下运营。
+        </p>
+        <p class="en-only">
+          We begin with Tibet — because that is where the ground relationships are, and because Tibet offers something that few destinations can: genuine remoteness, a living spiritual tradition, and altitude that has a way of interrupting ordinary thinking.
+        </p>
+        <p class="cn-only cn-body">
+          我们从西藏出发——因为那里是我们的地方资源所在，也因为西藏提供了极少数目的地才拥有的东西：真实的偏远、一个依然鲜活的精神传统，以及一种会打断惯常思维的海拔高度。
+        </p>
+        <p class="en-only">
+          Future destinations are in development. They will be announced to people who have already enquired or travelled with us first.
+        </p>
+        <p class="cn-only cn-body">
+          未来的目的地正在筹划中。它们将首先向已经咨询过或与我们同行过的旅者发布。
+        </p>
+        <div style="margin-top:2rem; padding:1.5rem; border:1px solid rgba(201,169,110,0.15); background:rgba(201,169,110,0.03);">
+          <p style="font-size:0.75rem; color:rgba(245,240,232,0.4); line-height:1.7;" class="en-only">
+            Luminal Journeys is a division of Blue Miracle Inspiration Pte Ltd, registered in Singapore.<br>
+            UEN: [Registration number — to be added]
+          </p>
+          <p style="font-size:0.75rem; color:rgba(245,240,232,0.4); line-height:1.7; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">
+            流明之旅为 Blue Miracle Inspiration Pte Ltd 旗下品牌，注册于新加坡。<br>
+            UEN：[注册号码——待补充]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BOTTOM CTA -->
+  <section class="section bottom-cta" aria-labelledby="about-cta-heading">
+    <div class="section-inner" style="max-width:720px;">
+      <div class="reveal">
+        <h2 class="cta-heading en-only" id="about-cta-heading">If any of this resonates.</h2>
+        <h2 class="cta-heading cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;" id="about-cta-heading-cn">如果这些话触动了您。</h2>
+        <p style="font-size:0.95rem; color:rgba(245,240,232,0.55); line-height:1.8; margin-bottom:2.5rem;" class="en-only">
+          I am selective about who I travel with — not because I am particular about status or credentials, but because the group dynamic matters. The people who join these journeys shape each other's experience.<br><br>
+          If what you've read here describes something you've been looking for, I'd like to hear from you.
+        </p>
+        <p style="font-size:0.9rem; color:rgba(245,240,232,0.55); line-height:1.9; margin-bottom:2.5rem; font-family:'Noto Sans SC',sans-serif; letter-spacing:0.02em;" class="cn-only">
+          我在甄选同行者方面很审慎——不是因为在意背景或资历，而是因为团体氛围至关重要。加入这段旅程的人，彼此塑造彼此的体验。<br><br>
+          如果您在这里读到的，正是您一直在寻找的，我希望听到您的声音。
+        </p>
+        <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+          <a href="/enquire" class="btn-primary">
+            <span class="en-only">Enquire <span class="arrow">→</span></span>
+            <span class="cn-only cn-body">立即咨询 <span class="arrow">→</span></span>
+          </a>
+          <p style="font-size:0.72rem; color:rgba(245,240,232,0.35); letter-spacing:0.08em;" class="en-only">No commitment required. Just a conversation.</p>
+          <p style="font-size:0.72rem; color:rgba(245,240,232,0.35); letter-spacing:0.05em; font-family:'Noto Sans SC',sans-serif;" class="cn-only">无需承诺，只是一次对话。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:1100px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2rem;">
+      <div>
+        <p class="footer-brand">Luminal Journeys</p>
+        <p class="footer-sub en-only">A division of Blue Miracle Inspiration Pte Ltd · Singapore</p>
+        <p class="footer-sub cn-only cn-body" style="letter-spacing:0.04em;">流明之旅 · Blue Miracle Inspiration Pte Ltd · 新加坡</p>
+      </div>
+      <nav aria-label="Footer navigation" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+        <a href="/" class="footer-link en-only">Home</a>
+        <a href="/" class="footer-link cn-only cn-body">首页</a>
+        <a href="/journey/tibet-2026" class="footer-link en-only">Tibet 2026</a>
+        <a href="/journey/tibet-2026" class="footer-link cn-only cn-body">西藏 2026</a>
+        <a href="/enquire" class="footer-link en-only">Enquire</a>
+        <a href="/enquire" class="footer-link cn-only cn-body">咨询</a>
+        <a href="/privacy" class="footer-link en-only">Privacy</a>
+        <a href="/privacy" class="footer-link cn-only cn-body">隐私政策</a>
+        <a href="mailto:ethan@luminaljourneyscom" class="footer-link">ethan@luminaljourneyscom</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement
+      html.className = 'lang-' + lang
+      document.querySelectorAll('[id^="btn-en"], [id^="mob-btn-en"]').forEach(b => { b.classList.toggle('active', lang === 'en'); b.setAttribute('aria-pressed', lang === 'en'); })
+      document.querySelectorAll('[id^="btn-cn"], [id^="mob-btn-cn"]').forEach(b => { b.classList.toggle('active', lang === 'cn'); b.setAttribute('aria-pressed', lang === 'cn'); })
+      try { localStorage.setItem('lj-lang', lang) } catch(e) {}
+    }
+    try { const saved = localStorage.getItem('lj-lang'); if (saved === 'cn') setLang('cn'); } catch(e) {}
+    const navbar = document.getElementById('navbar')
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40) }, { passive: true })
+    const hamburger = document.getElementById('hamburger')
+    const mobileNav = document.getElementById('mobile-nav')
+    function closeMobile() { hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded','false'); mobileNav.classList.remove('open'); mobileNav.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    hamburger.addEventListener('click', () => { const isOpen = hamburger.classList.toggle('open'); hamburger.setAttribute('aria-expanded', isOpen); mobileNav.classList.toggle('open', isOpen); mobileNav.setAttribute('aria-hidden', !isOpen); document.body.style.overflow = isOpen ? 'hidden' : ''; })
+    const reveals = document.querySelectorAll('.reveal')
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }) }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' })
+    reveals.forEach(el => observer.observe(el))
+    setTimeout(() => { reveals.forEach(el => el.classList.add('visible')) }, 3000)
+  </script>
+
+</body>
+</html>

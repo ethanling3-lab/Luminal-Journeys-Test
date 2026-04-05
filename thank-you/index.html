@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you — Luminal Journeys</title>
+  <meta name="robots" content="noindex" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #1A1F3A; color: #F5F0E8; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    .lang-en .cn-only { display: none !important; }
+    .lang-cn .en-only { display: none !important; }
+    .lang-cn body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; }
+    .lang-cn .cn-body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; }
+    .grain::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+
+    nav { padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(201,169,110,0.08); }
+    .nav-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; text-decoration: none; }
+    .nav-wordmark span { color: #C9A96E; }
+    .lang-toggle { display: flex; align-items: center; font-size: 0.65rem; letter-spacing: 0.12em; border: 1px solid rgba(201,169,110,0.35); border-radius: 2px; overflow: hidden; }
+    .lang-btn { padding: 4px 10px; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); background: transparent; border: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .lang-btn.active { color: #1A1F3A; background: #C9A96E; }
+    .lang-btn:hover:not(.active) { color: #F5F0E8; }
+
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4rem 2rem; }
+    .content { max-width: 560px; text-align: center; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    .gold-line { display: block; width: 40px; height: 1px; background: #C9A96E; opacity: 0.6; margin: 0 auto 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 400; font-style: italic; letter-spacing: -0.03em; line-height: 1.1; color: #F5F0E8; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.9s 0.35s ease forwards; }
+    .body-text { font-size: 0.92rem; color: rgba(245,240,232,0.55); line-height: 1.85; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.9s 0.5s ease forwards; }
+    .contact-line { font-size: 0.78rem; color: rgba(245,240,232,0.3); letter-spacing: 0.05em; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.9s 0.6s ease forwards; }
+    .contact-line a { color: rgba(201,169,110,0.6); text-decoration: none; }
+    .contact-line a:hover { color: #C9A96E; }
+    .back-link { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; opacity: 0; animation: fadeUp 0.9s 0.7s ease forwards; }
+    .back-link:hover { color: #C9A96E; }
+
+    footer { padding: 2rem; border-top: 1px solid rgba(201,169,110,0.08); }
+    .footer-sub { font-size: 0.7rem; color: rgba(245,240,232,0.25); text-align: center; letter-spacing: 0.05em; }
+  </style>
+</head>
+
+<body class="grain">
+
+  <nav>
+    <a href="/" class="nav-wordmark">Luminal <span>Journeys</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+      <button class="lang-btn" id="btn-cn" onclick="setLang('cn')" aria-pressed="false">中文</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="content">
+      <span class="gold-line" aria-hidden="true"></span>
+
+      <h1 class="en-only">Thank you.</h1>
+      <h1 class="cn-only" style="font-family:'Noto Serif SC','PingFang SC',serif; font-style:normal; letter-spacing:0.02em;">感谢您。</h1>
+
+      <p class="body-text en-only">
+        Ethan will be in touch personally within 24 hours — by email or WhatsApp, whichever you shared.
+      </p>
+      <p class="body-text cn-only cn-body">
+        Ethan将在24小时内亲自与您联系——通过您留下的电子邮件或WhatsApp。
+      </p>
+
+      <p class="contact-line en-only">
+        If you'd like to reach out directly in the meantime:<br>
+        <a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>
+      </p>
+      <p class="contact-line cn-only cn-body" style="font-family:'Noto Sans SC',sans-serif; letter-spacing:0.03em;">
+        如果您希望在此期间直接联系：<br>
+        <a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>
+      </p>
+
+      <a href="/" class="back-link en-only">← Return to homepage</a>
+      <a href="/" class="back-link cn-only cn-body" style="font-family:'Noto Sans SC',sans-serif; letter-spacing:0.04em;">← 返回首页</a>
+    </div>
+  </main>
+
+  <footer>
+    <p class="footer-sub en-only">Luminal Journeys · A division of Blue Miracle Inspiration Pte Ltd · Singapore</p>
+    <p class="footer-sub cn-only cn-body" style="font-family:'Noto Sans SC',sans-serif; letter-spacing:0.04em;">流明之旅 · Blue Miracle Inspiration Pte Ltd · 新加坡</p>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement
+      html.className = 'lang-' + lang
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en')
+      document.getElementById('btn-cn').classList.toggle('active', lang === 'cn')
+      try { localStorage.setItem('lj-lang', lang) } catch(e) {}
+    }
+    try { const saved = localStorage.getItem('lj-lang'); if (saved === 'cn') setLang('cn'); } catch(e) {}
+  </script>
+</body>
+</html>

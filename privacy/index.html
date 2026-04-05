@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Luminal Journeys</title>
+  <meta name="description" content="Privacy policy for Luminal Journeys, a division of Blue Miracle Inspiration Pte Ltd (Singapore). PDPA compliant." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #1A1F3A; color: #F5F0E8; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    .lang-en .cn-only { display: none !important; }
+    .lang-cn .en-only { display: none !important; }
+    .lang-cn body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; }
+    .lang-cn .cn-body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; }
+    .grain::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+    ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #111524; } ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 2px; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; background: rgba(17,21,36,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(201,169,110,0.08); }
+    .nav-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; text-decoration: none; }
+    .nav-wordmark span { color: #C9A96E; }
+    .lang-toggle { display: flex; align-items: center; font-size: 0.65rem; letter-spacing: 0.12em; border: 1px solid rgba(201,169,110,0.35); border-radius: 2px; overflow: hidden; }
+    .lang-btn { padding: 4px 10px; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); background: transparent; border: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .lang-btn.active { color: #1A1F3A; background: #C9A96E; }
+    .lang-btn:hover:not(.active) { color: #F5F0E8; }
+
+    .page-wrap { max-width: 760px; margin: 0 auto; padding: 10rem 2rem 6rem; }
+    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; font-style: italic; letter-spacing: -0.02em; color: #F5F0E8; margin-bottom: 0.5rem; }
+    .updated { font-size: 0.72rem; color: rgba(245,240,232,0.3); letter-spacing: 0.08em; margin-bottom: 3.5rem; }
+    h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 500; color: #F5F0E8; margin: 2.5rem 0 0.75rem; letter-spacing: -0.01em; }
+    p { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.85; margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 0.5rem 0 1rem 1.25rem; }
+    ul li { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.8; margin-bottom: 0.35rem; }
+    a { color: rgba(201,169,110,0.7); text-decoration: none; }
+    a:hover { color: #C9A96E; }
+    .section-divider { display: block; width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(201,169,110,0.2), transparent); margin: 2rem 0; }
+
+    footer { background: #0D1020; border-top: 1px solid rgba(201,169,110,0.1); padding: 3rem 2rem; }
+    .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; margin-bottom: 0.4rem; }
+    .footer-sub { font-size: 0.72rem; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; }
+    .footer-link { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: #C9A96E; }
+
+    @media (max-width: 768px) { .page-wrap { padding: 8rem 1.25rem 4rem; } }
+  </style>
+</head>
+
+<body class="grain">
+
+  <nav>
+    <a href="/" class="nav-wordmark">Luminal <span>Journeys</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language selector">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+      <button class="lang-btn" id="btn-cn" onclick="setLang('cn')" aria-pressed="false">中文</button>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <h1 class="en-only">Privacy Policy</h1>
+    <h1 class="cn-only" style="font-family:'Noto Sans SC','PingFang SC',sans-serif; font-style:normal; letter-spacing:0.03em;">隐私政策</h1>
+    <p class="updated en-only">Last updated: April 2026</p>
+    <p class="updated cn-only cn-body">最后更新：2026年4月</p>
+
+    <!-- ENGLISH VERSION -->
+    <div class="en-only">
+
+      <p>This privacy policy explains how Luminal Journeys (a division of Blue Miracle Inspiration Pte Ltd, Singapore) collects, uses, and protects your personal data in accordance with the Personal Data Protection Act 2012 (PDPA) of Singapore.</p>
+
+      <span class="section-divider"></span>
+
+      <h2>1. What personal data we collect</h2>
+      <p>We collect only the information needed to respond to your enquiry and, if you proceed, to manage your booking:</p>
+      <ul>
+        <li>Full name</li>
+        <li>Email address</li>
+        <li>Phone number or WhatsApp contact</li>
+        <li>Information you voluntarily provide in your enquiry message</li>
+        <li>For confirmed bookings: passport details (for permit applications only)</li>
+      </ul>
+
+      <h2>2. Why we collect it</h2>
+      <ul>
+        <li>To respond to your enquiry personally</li>
+        <li>To assess whether a journey may be right for you</li>
+        <li>To manage your booking and communicate pre-trip information</li>
+        <li>To facilitate permit applications on your behalf (confirmed travellers only)</li>
+      </ul>
+      <p>We do not collect data for marketing, advertising, or profiling purposes.</p>
+
+      <h2>3. How it is stored</h2>
+      <p>Your data is stored in Google Sheets and Google Drive, accessed only by Ethan Ling (Director, Luminal Journeys). These services are operated by Google LLC and subject to their data processing standards.</p>
+      <p>Form submissions are processed via n8n (an automation platform). No personal data is stored in any third-party booking or CRM platform.</p>
+
+      <h2>4. Who it is shared with</h2>
+      <p>Your personal data is not sold, rented, or shared with any third party for commercial purposes.</p>
+      <p>For confirmed travellers, minimal data (passport details) is shared with our Tibet ground partner solely for the purpose of permit applications. This is disclosed to you before booking is confirmed.</p>
+
+      <h2>5. How long we retain it</h2>
+      <ul>
+        <li>Enquiry data (leads who do not book): retained for up to 2 years, then deleted</li>
+        <li>Booking documents and correspondence: retained for 90 days after the trip concludes, then deleted</li>
+        <li>You may request deletion at any time (see Section 7)</li>
+      </ul>
+
+      <h2>6. Cookies and tracking</h2>
+      <p>This website uses no advertising cookies, tracking pixels, or analytics platforms in Phase 1. Only functional session data (language preference) is stored locally in your browser via localStorage. This data does not leave your device.</p>
+
+      <h2>7. Your rights</h2>
+      <p>Under Singapore's PDPA, you have the right to:</p>
+      <ul>
+        <li>Request access to the personal data we hold about you</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your data</li>
+        <li>Withdraw consent for us to use your data</li>
+      </ul>
+      <p>To exercise any of these rights, contact: <a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>. We will respond within 10 business days.</p>
+
+      <h2>8. Contact</h2>
+      <p>
+        Luminal Journeys<br>
+        A division of Blue Miracle Inspiration Pte Ltd<br>
+        Singapore<br>
+        <a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>
+      </p>
+
+    </div>
+
+    <!-- CHINESE VERSION -->
+    <div class="cn-only cn-body">
+
+      <p>本隐私政策说明流明之旅（Blue Miracle Inspiration Pte Ltd 旗下品牌，注册于新加坡）如何依据新加坡《个人数据保护法》（PDPA 2012）收集、使用及保护您的个人数据。</p>
+
+      <span class="section-divider"></span>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">1. 我们收集哪些个人数据</h2>
+      <p>我们仅收集回复咨询所必需的信息，以及在您确认预订后管理行程所需的信息：</p>
+      <ul>
+        <li>姓名</li>
+        <li>电子邮件地址</li>
+        <li>手机号码或WhatsApp联系方式</li>
+        <li>您在咨询信息中主动提供的内容</li>
+        <li>已确认预订者：护照信息（仅用于许可证申请）</li>
+      </ul>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">2. 收集目的</h2>
+      <ul>
+        <li>亲自回复您的咨询</li>
+        <li>评估旅程是否适合您</li>
+        <li>管理您的预订并发送行程前信息</li>
+        <li>代为办理许可证申请（仅限已确认旅行者）</li>
+      </ul>
+      <p>我们不以营销、广告或用户画像为目的收集数据。</p>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">3. 数据存储方式</h2>
+      <p>您的数据存储于Google Sheets和Google Drive，仅由Ethan Ling（流明之旅创始人）访问。这些服务由Google LLC运营，受其数据处理标准约束。</p>
+      <p>表单提交通过n8n（自动化平台）处理。个人数据不存储于任何第三方预订或CRM平台。</p>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">4. 数据共享</h2>
+      <p>我们不出售、出租或以任何商业目的向第三方共享您的个人数据。</p>
+      <p>对于已确认的旅行者，最少量的数据（护照信息）将与我们的西藏地面合作伙伴共享，仅用于许可证申请。此情况将在预订确认前向您披露。</p>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">5. 数据保留期限</h2>
+      <ul>
+        <li>咨询数据（未预订的潜在客户）：保留最多2年，之后删除</li>
+        <li>预订文件及往来记录：行程结束后90天内保留，之后删除</li>
+        <li>您可随时申请删除（详见第7条）</li>
+      </ul>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">6. Cookies与追踪</h2>
+      <p>本网站在第一阶段不使用任何广告Cookie、追踪像素或分析平台。语言偏好仅通过localStorage本地存储于您的浏览器，不会离开您的设备。</p>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">7. 您的权利</h2>
+      <p>依据新加坡PDPA，您有权：</p>
+      <ul>
+        <li>申请查阅我们持有的您的个人数据</li>
+        <li>申请更正不准确的数据</li>
+        <li>申请删除您的数据</li>
+        <li>撤回同意我们使用您数据的授权</li>
+      </ul>
+      <p>如需行使上述权利，请联系：<a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>。我们将在10个工作日内回复。</p>
+
+      <h2 style="font-family:'Noto Sans SC',sans-serif; font-style:normal; letter-spacing:0.03em;">8. 联系方式</h2>
+      <p>
+        流明之旅<br>
+        Blue Miracle Inspiration Pte Ltd 旗下品牌<br>
+        新加坡<br>
+        <a href="mailto:ethan@luminaljourneyscom">ethan@luminaljourneyscom</a>
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:1100px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2rem;">
+      <div>
+        <p class="footer-brand">Luminal Journeys</p>
+        <p class="footer-sub en-only">A division of Blue Miracle Inspiration Pte Ltd · Singapore</p>
+        <p class="footer-sub cn-only cn-body" style="letter-spacing:0.04em;">流明之旅 · Blue Miracle Inspiration Pte Ltd · 新加坡</p>
+      </div>
+      <nav aria-label="Footer navigation" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+        <a href="/" class="footer-link en-only">Home</a>
+        <a href="/" class="footer-link cn-only cn-body">首页</a>
+        <a href="/journey/tibet-2026" class="footer-link en-only">Tibet 2026</a>
+        <a href="/journey/tibet-2026" class="footer-link cn-only cn-body">西藏 2026</a>
+        <a href="/about" class="footer-link en-only">About</a>
+        <a href="/about" class="footer-link cn-only cn-body">关于</a>
+        <a href="/enquire" class="footer-link en-only">Enquire</a>
+        <a href="/enquire" class="footer-link cn-only cn-body">咨询</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement
+      html.className = 'lang-' + lang
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en')
+      document.getElementById('btn-cn').classList.toggle('active', lang === 'cn')
+      try { localStorage.setItem('lj-lang', lang) } catch(e) {}
+    }
+    try { const saved = localStorage.getItem('lj-lang'); if (saved === 'cn') setLang('cn'); } catch(e) {}
+  </script>
+
+</body>
+</html>

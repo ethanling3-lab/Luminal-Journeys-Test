@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tibet 2026: The Inner Ascent — Luminal Journeys</title>
+  <meta name="description" content="A 10-day small-group journey through Tibet. Chengdu, Lhasa, Shigatse, Namtso. October 2026. 6–10 people. SGD 15,000–18,000 per person." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1A1F3A', 'navy-light': '#252B4A', 'navy-deep': '#111524',
+            gold: '#C9A96E', 'gold-light': '#D9BC8A', 'gold-muted': '#A88A52',
+            cream: '#F5F0E8', 'cream-dark': '#E8E1D5', sage: '#7A8C7E',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            'cn-display': ['"Noto Serif SC"', '"PingFang SC"', '"Microsoft YaHei"', 'serif'],
+            'cn-body': ['"Noto Sans SC"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #1A1F3A; color: #F5F0E8; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+    .lang-en .cn-only { display: none !important; }
+    .lang-cn .en-only { display: none !important; }
+    .lang-cn body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; }
+    .lang-cn .cn-body { font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; font-size: 15px; line-height: 1.8; letter-spacing: 0.02em; }
+
+    .grain::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.028; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #111524; }
+    ::-webkit-scrollbar-thumb { background: #C9A96E; border-radius: 2px; }
+
+    .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-cn-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+    .lang-cn .font-display { font-family: 'Noto Serif SC', 'PingFang SC', serif; }
+
+    .gold-rule { display: block; width: 40px; height: 1px; background: #C9A96E; opacity: 0.7; }
+    .gold-rule-wide { display: block; width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(201,169,110,0.3), transparent); }
+
+    /* Nav */
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; transition: background 0.4s ease, backdrop-filter 0.4s ease; }
+    #navbar.scrolled { background: rgba(17,21,36,0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.25rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; text-decoration: none; }
+    .nav-wordmark span { color: #C9A96E; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-link { font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,240,232,0.7); text-decoration: none; position: relative; transition: color 0.2s ease; }
+    .nav-link::after { content: ''; position: absolute; bottom: -3px; left: 0; right: 0; height: 1px; background: #C9A96E; transform: scaleX(0); transform-origin: left; transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+    .nav-link:hover { color: #F5F0E8; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .lang-toggle { display: flex; align-items: center; font-size: 0.65rem; letter-spacing: 0.12em; border: 1px solid rgba(201,169,110,0.35); border-radius: 2px; overflow: hidden; }
+    .lang-btn { padding: 4px 10px; font-family: 'Inter', sans-serif; font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,240,232,0.5); background: transparent; border: none; cursor: pointer; transition: color 0.2s, background 0.2s; }
+    .lang-btn.active { color: #1A1F3A; background: #C9A96E; }
+    .lang-btn:hover:not(.active) { color: #F5F0E8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: #F5F0E8; transition: transform 0.3s ease, opacity 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    .mobile-nav { position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: rgba(17,21,36,0.97); z-index: 49; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; transform: translateY(-110%); opacity: 0; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s ease; }
+    .mobile-nav.open { transform: translateY(0); opacity: 1; }
+    .mobile-nav-link { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 400; color: rgba(245,240,232,0.85); text-decoration: none; transition: color 0.2s; }
+    .mobile-nav-link:hover { color: #C9A96E; }
+
+    /* Hero */
+    .trip-hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; padding-bottom: 5rem; overflow: hidden; }
+    .trip-hero-bg { position: absolute; inset: 0; background-image: url('https://image.pollinations.ai/prompt/namtso+lake+tibet+sacred+turquoise+high+altitude+wide+landscape+no+people+golden+hour+dramatic?width=1600&height=900&nologo=true&model=flux'); background-size: cover; background-position: center; transform: scale(1.03); animation: heroScale 20s ease-in-out infinite alternate; }
+    @keyframes heroScale { from { transform: scale(1.03); } to { transform: scale(1.07); } }
+    .trip-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(17,21,36,0.97) 0%, rgba(17,21,36,0.5) 50%, rgba(17,21,36,0.25) 100%); }
+    .trip-hero-content { position: relative; z-index: 2; padding: 0 2rem; max-width: 900px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Section */
+    .section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Inter', sans-serif; font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: #C9A96E; margin-bottom: 1.5rem; }
+    .section-h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: #F5F0E8; }
+    .section-h2 em { font-style: italic; color: #C9A96E; }
+
+    /* Scroll-reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.35s; }
+
+    /* Buttons */
+    .btn-primary { display: inline-block; padding: 14px 36px; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #1A1F3A; background: #C9A96E; border: none; text-decoration: none; cursor: pointer; position: relative; overflow: hidden; transition: color 0.3s, background 0.3s; box-shadow: 0 4px 20px rgba(201,169,110,0.25), 0 1px 4px rgba(0,0,0,0.4); }
+    .btn-primary::before { content: ''; position: absolute; inset: 0; background: #D9BC8A; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .btn-primary:hover { color: #111524; }
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-ghost { display: inline-block; padding: 13px 36px; font-family: 'Inter', sans-serif; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: #C9A96E; background: transparent; border: 1px solid rgba(201,169,110,0.5); text-decoration: none; cursor: pointer; transition: color 0.3s, border-color 0.3s, background 0.3s; }
+    .btn-ghost:hover { color: #1A1F3A; background: #C9A96E; border-color: #C9A96E; }
+    .arrow { display: inline-block; margin-left: 8px; transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); }
+    a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
+
+    /* Details strip */
+    .details-strip { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid rgba(201,169,110,0.15); margin-top: 2.5rem; }
+    .details-item { flex: 1; min-width: 140px; padding: 1.25rem 1.5rem; border-right: 1px solid rgba(201,169,110,0.1); }
+    .details-item:last-child { border-right: none; }
+    .details-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(201,169,110,0.55); margin-bottom: 0.4rem; }
+    .details-value { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 400; color: #F5F0E8; letter-spacing: -0.01em; }
+
+    /* Experiences */
+    .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 2.5rem; }
+    .experience-item { padding: 2rem; border: 1px solid rgba(201,169,110,0.08); margin: -1px 0 0 -1px; }
+    .experience-item:hover { background: rgba(255,255,255,0.02); }
+    .experience-num { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.9rem; color: rgba(201,169,110,0.3); letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+    .experience-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; font-weight: 500; color: #F5F0E8; margin-bottom: 0.75rem; letter-spacing: -0.01em; line-height: 1.25; }
+    .experience-body { font-size: 0.85rem; color: rgba(245,240,232,0.5); line-height: 1.75; }
+
+    /* Itinerary */
+    .itinerary-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .itinerary-table tr { border-bottom: 1px solid rgba(201,169,110,0.08); }
+    .itinerary-table tr:first-child { border-top: 1px solid rgba(201,169,110,0.15); }
+    .itinerary-table td { padding: 1rem 1.25rem; font-size: 0.85rem; color: rgba(245,240,232,0.6); vertical-align: top; }
+    .itinerary-table td:first-child { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 0.9rem; color: rgba(201,169,110,0.6); white-space: nowrap; width: 90px; }
+    .itinerary-table td:nth-child(2) { color: rgba(245,240,232,0.85); font-weight: 400; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .pricing-card { border: 1px solid rgba(201,169,110,0.12); padding: 2rem; background: rgba(255,255,255,0.02); position: relative; }
+    .pricing-card.featured { border-color: rgba(201,169,110,0.4); background: rgba(201,169,110,0.04); }
+    .pricing-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(201,169,110,0.55); margin-bottom: 0.75rem; }
+    .pricing-amount { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; font-weight: 400; color: #C9A96E; letter-spacing: -0.02em; line-height: 1; margin-bottom: 0.5rem; }
+    .pricing-desc { font-size: 0.8rem; color: rgba(245,240,232,0.45); line-height: 1.6; margin-top: 0.75rem; }
+
+    /* FAQ Accordion */
+    .faq-item { border-bottom: 1px solid rgba(201,169,110,0.1); }
+    .faq-item:first-child { border-top: 1px solid rgba(201,169,110,0.1); }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 500; color: rgba(245,240,232,0.85); letter-spacing: -0.01em; gap: 1rem; }
+    .faq-question:hover { color: #F5F0E8; }
+    .faq-icon { flex-shrink: 0; width: 18px; height: 18px; position: relative; }
+    .faq-icon::before, .faq-icon::after { content: ''; position: absolute; background: rgba(201,169,110,0.6); transition: transform 0.3s ease, opacity 0.3s ease; }
+    .faq-icon::before { width: 18px; height: 1px; top: 8px; left: 0; }
+    .faq-icon::after { width: 1px; height: 18px; top: 0; left: 8px; }
+    .faq-item.open .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+    .faq-answer { overflow: hidden; max-height: 0; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .faq-item.open .faq-answer { max-height: 400px; }
+    .faq-answer-inner { padding-bottom: 1.25rem; font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.8; }
+
+    /* Bottom CTA */
+    .bottom-cta { background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(201,169,110,0.06) 0%, transparent 70%), #111524; border-top: 1px solid rgba(201,169,110,0.1); }
+    .cta-heading { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 400; font-style: italic; letter-spacing: -0.03em; line-height: 1.1; color: #F5F0E8; margin-bottom: 1.5rem; }
+
+    /* Footer */
+    footer { background: #0D1020; border-top: 1px solid rgba(201,169,110,0.1); padding: 3rem 2rem; }
+    .footer-brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; font-weight: 500; letter-spacing: 0.04em; color: #F5F0E8; margin-bottom: 0.4rem; }
+    .footer-sub { font-size: 0.72rem; color: rgba(245,240,232,0.35); letter-spacing: 0.05em; }
+    .footer-link { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.2s ease; }
+    .footer-link:hover { color: #C9A96E; }
+
+    /* Fit section */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+    .fit-list { list-style: none; }
+    .fit-list li { font-size: 0.88rem; color: rgba(245,240,232,0.55); line-height: 1.7; padding: 0.85rem 0 0.85rem 1.5rem; border-bottom: 1px solid rgba(201,169,110,0.07); position: relative; }
+    .fit-list li:first-child { border-top: 1px solid rgba(201,169,110,0.07); }
+    .fit-list li::before { content: '—'; position: absolute; left: 0; color: rgba(201,169,110,0.25); }
+    .fit-list.positive li::before { content: '✓'; font-size: 0.7rem; color: rgba(201,169,110,0.5); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .experience-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .fit-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .details-strip { flex-direction: column; }
+      .details-item { border-right: none; border-bottom: 1px solid rgba(201,169,110,0.1); }
+      .details-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .section { padding: 4rem 1.25rem; }
+      .trip-hero-content { padding: 0 1.25rem; }
+    }
+    @media (min-width: 769px) {
+      .mobile-nav { display: none !important; }
+    }
+  </style>
+</head>
+
+<body class="grain">
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="/" class="nav-wordmark">Luminal <span>Journeys</span></a>
+    <div class="nav-links">
+      <a href="/journey/tibet-2026" class="nav-link en-only" style="color:#F5F0E8;">Journey</a>
+      <a href="/journey/tibet-2026" class="nav-link cn-only cn-body" style="color:#F5F0E8;">旅程</a>
+      <a href="/about" class="nav-link en-only">About</a>
+      <a href="/about" class="nav-link cn-only cn-body">关于</a>
+      <a href="/enquire" class="nav-link en-only">Enquire</a>
+      <a href="/enquire" class="nav-link cn-only cn-body">咨询</a>
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button class="lang-btn active" id="btn-en" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button class="lang-btn" id="btn-cn" onclick="setLang('cn')" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <a href="/journey/tibet-2026" class="mobile-nav-link en-only" onclick="closeMobile()">Journey</a>
+    <a href="/journey/tibet-2026" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">旅程</a>
+    <a href="/about" class="mobile-nav-link en-only" onclick="closeMobile()">About</a>
+    <a href="/about" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">关于</a>
+    <a href="/enquire" class="mobile-nav-link en-only" onclick="closeMobile()">Enquire</a>
+    <a href="/enquire" class="mobile-nav-link cn-only cn-body" onclick="closeMobile()">咨询</a>
+    <div class="lang-toggle" style="margin-top:1rem;" role="group">
+      <button class="lang-btn active" onclick="setLang('en')" id="mob-btn-en">EN</button>
+      <button class="lang-btn" onclick="setLang('cn')" id="mob-btn-cn">中文</button>
+    </div>
+  </div>
+
+
+  <!-- HERO -->
+  <section class="trip-hero" aria-label="Tibet 2026 hero">
+    <div class="trip-hero-bg" role="img" aria-label="Namtso Lake, Tibet"></div>
+    <div class="trip-hero-overlay"></div>
+    <div class="trip-hero-content">
+      <p style="font-family:'Inter',sans-serif; font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;" class="en-only">Tibet · October 2026</p>
+      <p style="font-family:'Noto Sans SC',sans-serif; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:#C9A96E; margin-bottom:1.25rem; opacity:0; animation:fadeUp 0.8s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;" class="cn-only">西藏 · 2026年10月</p>
+
+      <h1 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2.5rem,6vw,4.5rem); font-weight:400; font-style:italic; line-height:1.1; letter-spacing:-0.03em; color:#F5F0E8; margin-bottom:0.75rem; opacity:0; animation:fadeUp 0.9s 0.5s cubic-bezier(0.4,0,0.2,1) forwards;" class="en-only">
+        Tibet 2026:<br>The Inner Ascent
+      </h1>
+      <h1 style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:clamp(2rem,5vw,3.5rem); font-weight:400; font-style:normal; line-height:1.2; letter-spacing:0.02em; color:#F5F0E8; margin-bottom:0.75rem; opacity:0; animation:fadeUp 0.9s 0.5s cubic-bezier(0.4,0,0.2,1) forwards;" class="cn-only">
+        西藏 2026：内心的攀升
+      </h1>
+
+      <p style="font-family:'Inter',sans-serif; font-size:0.82rem; letter-spacing:0.08em; color:rgba(245,240,232,0.45); margin-bottom:2.5rem; opacity:0; animation:fadeUp 0.9s 0.7s cubic-bezier(0.4,0,0.2,1) forwards;" class="en-only">
+        Chengdu · Lhasa · Shigatse · Namtso · Chengdu
+      </p>
+      <p style="font-family:'Noto Sans SC',sans-serif; font-size:0.82rem; letter-spacing:0.06em; color:rgba(245,240,232,0.45); margin-bottom:2.5rem; opacity:0; animation:fadeUp 0.9s 0.7s cubic-bezier(0.4,0,0.2,1) forwards;" class="cn-only">
+        成都 · 拉萨 · 日喀则 · 纳木错 · 成都
+      </p>
+
+      <div style="opacity:0; animation:fadeUp 0.9s 0.9s cubic-bezier(0.4,0,0.2,1) forwards;">
+        <a href="/enquire" class="btn-primary">
+          <span class="en-only">Enquire about this journey <span class="arrow">→</span></span>
+          <span class="cn-only cn-body">咨询此旅程 <span class="arrow">→</span></span>
+        </a>
+      </div>
+
+      <!-- Details strip -->
+      <div class="details-strip reveal" style="margin-top:3rem; max-width:700px;">
+        <div class="details-item">
+          <p class="details-label en-only">Duration</p>
+          <p class="details-label cn-only cn-body" style="letter-spacing:0.06em;">行程</p>
+          <p class="details-value en-only">10 days · 9 nights</p>
+          <p class="details-value cn-only font-cn-display" style="font-style:normal; font-size:1rem;">10天 9晚</p>
+        </div>
+        <div class="details-item">
+          <p class="details-label en-only">Group size</p>
+          <p class="details-label cn-only cn-body" style="letter-spacing:0.06em;">团队人数</p>
+          <p class="details-value en-only">6–10 people</p>
+          <p class="details-value cn-only font-cn-display" style="font-style:normal; font-size:1rem;">6–10 人</p>
+        </div>
+        <div class="details-item">
+          <p class="details-label en-only">Departure</p>
+          <p class="details-label cn-only cn-body" style="letter-spacing:0.06em;">出发时间</p>
+          <p class="details-value en-only">October 2026</p>
+          <p class="details-value cn-only font-cn-display" style="font-style:normal; font-size:1rem;">2026年10月</p>
+        </div>
+        <div class="details-item">
+          <p class="details-label en-only">From</p>
+          <p class="details-label cn-only cn-body" style="letter-spacing:0.06em;">起价</p>
+          <p class="details-value" style="color:#C9A96E;">SGD 15,000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- OPENING -->
+  <section class="section" style="padding-top:5rem; padding-bottom:4rem;">
+    <div class="section-inner" style="max-width:820px;">
+      <div class="reveal">
+        <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.3rem,2.5vw,1.75rem); font-weight:400; font-style:italic; color:rgba(245,240,232,0.8); line-height:1.65; letter-spacing:-0.01em; margin-bottom:2rem;" class="en-only">
+          This is not a tour of Tibet's highlights.
+        </p>
+        <p style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:clamp(1.1rem,2.2vw,1.45rem); font-weight:400; font-style:normal; color:rgba(245,240,232,0.8); line-height:1.8; letter-spacing:0.02em; margin-bottom:2rem;" class="cn-only">
+          这不是一次西藏亮点的巡览。
+        </p>
+        <p style="font-size:0.95rem; color:rgba(245,240,232,0.55); line-height:1.8; margin-bottom:1.25rem;" class="en-only">
+          Over 10 days, a group of 6–10 people moves through Lhasa, Shigatse, and Namtso — engaging with Tibetan Buddhist culture at a depth that requires small numbers, the right ground relationships, and a willingness to travel at the pace of the place rather than the pace of an itinerary.
+        </p>
+        <p style="font-size:0.92rem; color:rgba(245,240,232,0.55); line-height:1.85; margin-bottom:1.25rem; letter-spacing:0.02em;" class="cn-only cn-body">
+          10天里，6至10人的小团穿越拉萨、日喀则与纳木错——以藏传佛教文化的深度参与替代走马观花的打卡。这种深度，需要的是少数人、正确的地方资源，以及顺应当地节奏的意愿。
+        </p>
+        <p style="font-size:0.95rem; color:rgba(245,240,232,0.55); line-height:1.8;" class="en-only">
+          Ethan Ling designed this journey and travels with every group. There is no guide who goes in his place. The experience is not staged. The monastery access is not the standard tourist allocation. The silence at Namtso at 4,718m is not manufactured.
+        </p>
+        <p style="font-size:0.92rem; color:rgba(245,240,232,0.55); line-height:1.85; letter-spacing:0.02em;" class="cn-only cn-body">
+          Ethan Ling亲自设计这段旅程，并随每一次出发的团队同行。没有代理向导。体验不是摆拍的。寺院入场不是标准旅游配额。纳木错4718米的寂静，也不是制造出来的。
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- WHAT YOU WILL EXPERIENCE -->
+  <section class="section" aria-labelledby="exp-heading">
+    <div class="section-inner">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <p class="section-label en-only">Six experiences that define the journey</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">定义这段旅程的六个体验</p>
+        <h2 class="section-h2 en-only" id="exp-heading">What you will enter.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="exp-heading-cn" style="font-style:normal; letter-spacing:0.02em;">您将进入的地方。</h2>
+      </div>
+
+      <div class="experience-grid">
+
+        <div class="experience-item reveal">
+          <p class="experience-num en-only">01</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">01</p>
+          <h3 class="experience-title en-only">Potala Palace — before the crowds</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">布达拉宫——人群到来之前</h3>
+          <p class="experience-body en-only">
+            Our ground partner secures an early-morning entry slot. The chapels of successive Dalai Lamas. Rooms that have been burning yak butter lamps for centuries. An hour inside, with space to look.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            我们的地面合作伙伴获取清晨入场名额。历代达赖喇嘛的宫殿。点燃酥油灯已逾数百年的房间。一个小时，有足够的空间静静观看。
+          </p>
+        </div>
+
+        <div class="experience-item reveal reveal-delay-1">
+          <p class="experience-num en-only">02</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">02</p>
+          <h3 class="experience-title en-only">The Barkhor circuit — the living heart of Lhasa</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">八廓街转经——拉萨的活着的心脏</h3>
+          <p class="experience-body en-only">
+            Pilgrims have circumambulated the Jokhang Temple continuously for over a thousand years. Walking the circuit alongside them — not as observers, but as participants in the movement — is one of the quieter experiences of the journey.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            朝圣者围绕大昭寺转经已逾千年，从未中断。与他们并肩而行——不是作为旁观者，而是作为这流动中的一部分——是整段旅程中最静默的体验之一。
+          </p>
+        </div>
+
+        <div class="experience-item reveal">
+          <p class="experience-num en-only">03</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">03</p>
+          <h3 class="experience-title en-only">Sera Monastery — the debates</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">色拉寺——辩经</h3>
+          <p class="experience-body en-only">
+            Every afternoon, the monks of Sera debate Buddhist philosophy in the courtyard. It is not performed for visitors. It is scheduled because it is how monks learn. Loud, physical, precise, ancient. Unlike anything in Western religious tradition.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            每天下午，色拉寺僧侣在院中辩论佛法。这不是为游客表演的——而是因为这是僧侣学习的方式。嘈杂、有形体动作、精准、古老。与西方宗教传统中的一切都截然不同。
+          </p>
+        </div>
+
+        <div class="experience-item reveal reveal-delay-1">
+          <p class="experience-num en-only">04</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">04</p>
+          <h3 class="experience-title en-only">Yamdrok Lake — the drive to Shigatse</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">羊卓雍措——前往日喀则之路</h3>
+          <p class="experience-body en-only">
+            The route from Lhasa to Shigatse passes a turquoise glacial lake at 4,440m. The colour is extraordinary in the specific way that things at altitude are extraordinary — more vivid than it should be.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            从拉萨前往日喀则的路途，经过海拔4440米的蓝绿色冰川湖。那种色彩有着高原特有的震撼——比任何期待的都要鲜明。
+          </p>
+        </div>
+
+        <div class="experience-item reveal">
+          <p class="experience-num en-only">05</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">05</p>
+          <h3 class="experience-title en-only">Tashilhunpo Monastery — the Panchen Lama's seat</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">扎什伦布寺——班禅喇嘛的驻锡地</h3>
+          <p class="experience-body en-only">
+            Rarely done well on standard tours. A working monastery complex with one of the tallest gilded statues in the world. Less visited, more spacious, more alive.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            标准旅游线路上鲜少深入的地方。一座仍在运作的寺院建筑群，内有世界上最高的鎏金铜像之一。游人较少，空间更宽阔，生命力更鲜活。
+          </p>
+        </div>
+
+        <div class="experience-item reveal reveal-delay-1">
+          <p class="experience-num en-only">06</p>
+          <p class="experience-num cn-only cn-body" style="font-family:'Cormorant Garamond',serif; letter-spacing:0.08em;">06</p>
+          <h3 class="experience-title en-only">Namtso Lake — one night at 4,718m</h3>
+          <h3 class="experience-title cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;">纳木错——4718米处的一夜</h3>
+          <p class="experience-body en-only">
+            The highest point of the journey. A sacred lake. The air holds roughly 40% less oxygen than at sea level. Most people sleep poorly. The sunrise over the lake, before anyone else is awake, is the moment most often remembered.
+          </p>
+          <p class="experience-body cn-only cn-body">
+            旅程的最高点。一座神圣的湖泊。空气中的含氧量比海平面低约40%。大多数人睡眠不好。在其他人醒来之前，湖上的日出，是最常被铭记的时刻。
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- ITINERARY -->
+  <section class="section" style="padding-top:5rem;" aria-labelledby="itin-heading">
+    <div class="section-inner">
+      <div class="reveal" style="margin-bottom:0;">
+        <p class="section-label en-only">Day by day</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">逐日行程</p>
+        <h2 class="section-h2 en-only" id="itin-heading" style="margin-bottom:0.5rem;">Ten days.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="itin-heading-cn" style="font-style:normal; letter-spacing:0.02em; margin-bottom:0.5rem;">十天。</h2>
+        <p style="font-size:0.83rem; color:rgba(245,240,232,0.4); line-height:1.7; margin-bottom:0;" class="en-only">
+          The itinerary is a guide, not a contract. What is written below represents the rhythm. What happens inside it belongs to the group.
+        </p>
+        <p style="font-size:0.83rem; color:rgba(245,240,232,0.4); line-height:1.8; letter-spacing:0.02em; margin-bottom:0;" class="cn-only cn-body">
+          行程是参考，不是合同。以下内容呈现的是节奏。在其中发生的，属于这个团体。
+        </p>
+      </div>
+      <table class="itinerary-table reveal reveal-delay-1">
+        <tr>
+          <td class="en-only">Day 1–2</td>
+          <td class="en-only">Chengdu</td>
+          <td class="en-only">Arrival. Orientation dinner. Wuhou Shrine. Altitude preparation begins.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 3</td>
+          <td class="en-only">Chengdu → Lhasa</td>
+          <td class="en-only">Morning flight to 3,650m. Mandatory rest afternoon. First sighting of the Potala.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 4</td>
+          <td class="en-only">Lhasa</td>
+          <td class="en-only">Early entry to Potala Palace. Jokhang Temple. Barkhor circuit at dusk.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 5</td>
+          <td class="en-only">Lhasa</td>
+          <td class="en-only">Sera Monastery debates. Drepung Monastery. Free afternoon.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 6</td>
+          <td class="en-only">Lhasa → Shigatse</td>
+          <td class="en-only">Yamdrok Lake. Five-hour private vehicle drive. Arrival at dusk.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 7</td>
+          <td class="en-only">Shigatse</td>
+          <td class="en-only">Tashilhunpo Monastery. Old town. Group dinner.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 8</td>
+          <td class="en-only">Shigatse → Namtso</td>
+          <td class="en-only">Drive to 4,718m. Arrival before sunset. The lake at last light.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 9</td>
+          <td class="en-only">Namtso → Chengdu</td>
+          <td class="en-only">Sunrise. Return drive to Lhasa. Afternoon flight to Chengdu.</td>
+        </tr>
+        <tr>
+          <td class="en-only">Day 10</td>
+          <td class="en-only">Chengdu</td>
+          <td class="en-only">Farewell dinner. Departures.</td>
+        </tr>
+        <!-- Chinese -->
+        <tr>
+          <td class="cn-only cn-body">第1–2天</td>
+          <td class="cn-only cn-body">成都</td>
+          <td class="cn-only cn-body">抵达。欢迎晚宴。武侯祠。开始高原适应。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第3天</td>
+          <td class="cn-only cn-body">成都 → 拉萨</td>
+          <td class="cn-only cn-body">飞抵海拔3650米的拉萨。下午强制休息。初见布达拉宫。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第4天</td>
+          <td class="cn-only cn-body">拉萨</td>
+          <td class="cn-only cn-body">清晨入场布达拉宫。大昭寺。黄昏时分的八廓街转经。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第5天</td>
+          <td class="cn-only cn-body">拉萨</td>
+          <td class="cn-only cn-body">色拉寺辩经。哲蚌寺。自由下午。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第6天</td>
+          <td class="cn-only cn-body">拉萨 → 日喀则</td>
+          <td class="cn-only cn-body">羊卓雍措。约五小时的专属车辆行驶。黄昏时抵达。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第7天</td>
+          <td class="cn-only cn-body">日喀则</td>
+          <td class="cn-only cn-body">扎什伦布寺。老城区。团体晚宴。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第8天</td>
+          <td class="cn-only cn-body">日喀则 → 纳木错</td>
+          <td class="cn-only cn-body">驱车前往海拔4718米处。日落前抵达。暮色中的湖泊。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第9天</td>
+          <td class="cn-only cn-body">纳木错 → 成都</td>
+          <td class="cn-only cn-body">日出。返回拉萨。下午飞回成都。</td>
+        </tr>
+        <tr>
+          <td class="cn-only cn-body">第10天</td>
+          <td class="cn-only cn-body">成都</td>
+          <td class="cn-only cn-body">告别晚宴。各自离程。</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- WHO IT'S FOR -->
+  <section class="section" aria-labelledby="fit-heading" style="background:#111524; border-top:1px solid rgba(201,169,110,0.06);">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-label en-only">Fit</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">适合人群</p>
+        <h2 class="section-h2 en-only" id="fit-heading">Who this journey is for.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="fit-heading-cn" style="font-style:normal; letter-spacing:0.02em;">这段旅程为谁而设。</h2>
+      </div>
+
+      <div class="fit-grid">
+        <div class="reveal reveal-delay-1">
+          <p style="font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.25rem;" class="en-only">You may be a fit if:</p>
+          <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.25rem; font-family:'Noto Sans SC',sans-serif;" class="cn-only">以下情况可能适合您：</p>
+          <ul class="fit-list positive">
+            <li class="en-only">You've travelled extensively and are looking for depth rather than coverage</li>
+            <li class="cn-only cn-body">您已广泛旅行，寻求深度而非广度</li>
+            <li class="en-only">You are spiritually curious — not necessarily religious, but interested in what Tibet actually is</li>
+            <li class="cn-only cn-body">您对精神层面有好奇心——不一定信仰宗教，但对西藏的真实面貌感兴趣</li>
+            <li class="en-only">You are comfortable in a small group and don't need constant entertainment</li>
+            <li class="cn-only cn-body">您在小团队中感到自在，不需要持续的娱乐安排</li>
+            <li class="en-only">You are in reasonable health and can walk 3–5km daily on uneven terrain</li>
+            <li class="cn-only cn-body">您身体状况良好，可以在崎岖地形上每天步行3至5公里</li>
+            <li class="en-only">SGD 15,000–18,000 represents a meaningful investment, not an indulgence you'd later regret</li>
+            <li class="cn-only cn-body">SGD 15,000至18,000对您而言是有意义的投入，而非事后会后悔的冲动消费</li>
+          </ul>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <p style="font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.25rem;" class="en-only">This journey may not be right if:</p>
+          <p style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.25rem; font-family:'Noto Sans SC',sans-serif;" class="cn-only">以下情况可能不适合：</p>
+          <ul class="fit-list">
+            <li class="en-only">You need a detailed hour-by-hour itinerary to feel secure</li>
+            <li class="cn-only cn-body">您需要详细的逐小时行程才能感到安心</li>
+            <li class="en-only">You prefer a larger group or guided commentary throughout</li>
+            <li class="cn-only cn-body">您偏好较大的团队或全程导览讲解</li>
+            <li class="en-only">You have serious cardiovascular conditions without medical clearance for altitude</li>
+            <li class="cn-only cn-body">您有严重心血管疾病且未获医疗许可参与高海拔活动</li>
+            <li class="en-only">You are looking for a resort experience or comfort-first travel</li>
+            <li class="cn-only cn-body">您期待度假村体验或以舒适为优先的旅游方式</li>
+            <li class="en-only">You are not comfortable with silence, or with being away from the familiar</li>
+            <li class="cn-only cn-body">您对沉默感到不适，或难以接受远离熟悉环境</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- PRICING -->
+  <section class="section" aria-labelledby="price-heading">
+    <div class="section-inner">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <p class="section-label en-only">Investment</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">费用</p>
+        <h2 class="section-h2 en-only" id="price-heading">Pricing.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="price-heading-cn" style="font-style:normal; letter-spacing:0.02em;">收费说明。</h2>
+      </div>
+
+      <div class="pricing-grid reveal reveal-delay-1">
+        <div class="pricing-card">
+          <p class="pricing-label en-only">Founding price</p>
+          <p class="pricing-label cn-only cn-body" style="letter-spacing:0.04em;">创始价格</p>
+          <p class="pricing-amount">SGD 15,000</p>
+          <p class="pricing-desc en-only">Personal network and warm referrals only. Limited places at this rate.</p>
+          <p class="pricing-desc cn-only cn-body" style="letter-spacing:0.02em;">仅限个人网络及推荐名额。此价格名额有限。</p>
+        </div>
+        <div class="pricing-card featured">
+          <p class="pricing-label en-only">Standard</p>
+          <p class="pricing-label cn-only cn-body" style="letter-spacing:0.04em;">标准价格</p>
+          <p class="pricing-amount">SGD 16,000</p>
+          <p class="pricing-desc en-only">All accommodation, group dinners, private vehicles in Tibet, domestic flights, permits, Ethan Ling as journey director.</p>
+          <p class="pricing-desc cn-only cn-body" style="letter-spacing:0.02em;">涵盖全程住宿、团体晚宴、西藏境内专属车辆、国内航班、许可证办理及Ethan Ling全程陪同。</p>
+        </div>
+        <div class="pricing-card">
+          <p class="pricing-label en-only">Premium</p>
+          <p class="pricing-label cn-only cn-body" style="letter-spacing:0.04em;">高级价格</p>
+          <p class="pricing-amount">SGD 18,000</p>
+          <p class="pricing-desc en-only">Upgraded accommodation throughout. Private room guaranteed. All inclusions as standard.</p>
+          <p class="pricing-desc cn-only cn-body" style="letter-spacing:0.02em;">全程升级住宿。保证独立房间。包含所有标准项目。</p>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2" style="margin-top:2.5rem; padding:2rem; border:1px solid rgba(201,169,110,0.1); background:rgba(255,255,255,0.01);">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:2rem; flex-wrap:wrap;">
+          <div>
+            <p style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem;" class="en-only">Single supplement</p>
+            <p style="font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem; font-family:'Noto Sans SC',sans-serif;" class="cn-only">单人附加费</p>
+            <p style="font-size:0.88rem; color:rgba(245,240,232,0.7);">SGD 2,500</p>
+          </div>
+          <div>
+            <p style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem;" class="en-only">Deposit to secure</p>
+            <p style="font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem; font-family:'Noto Sans SC',sans-serif;" class="cn-only">锁定名额定金</p>
+            <p style="font-size:0.88rem; color:rgba(245,240,232,0.7);">SGD 3,000</p>
+          </div>
+          <div>
+            <p style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem;" class="en-only">Balance due</p>
+            <p style="font-size:0.62rem; letter-spacing:0.1em; text-transform:uppercase; color:rgba(201,169,110,0.5); margin-bottom:0.5rem; font-family:'Noto Sans SC',sans-serif;" class="cn-only">余额缴付</p>
+            <p style="font-size:0.88rem; color:rgba(245,240,232,0.7);" class="en-only">60 days before departure</p>
+            <p style="font-size:0.88rem; color:rgba(245,240,232,0.7); font-family:'Noto Sans SC',sans-serif;" class="cn-only">出发前60天</p>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:rgba(245,240,232,0.35); margin-top:1.25rem; line-height:1.7;" class="en-only">
+          Not included: international flights Singapore ↔ Chengdu, personal travel insurance (required), personal spending, meals outside group dinners.
+          Payment via PayNow (no surcharge) or Stripe.
+          Full refund if cancelled 90+ days before departure. Deposit forfeited within 60 days.
+        </p>
+        <p style="font-size:0.78rem; color:rgba(245,240,232,0.35); margin-top:1.25rem; line-height:1.8; letter-spacing:0.02em; font-family:'Noto Sans SC',sans-serif;" class="cn-only">
+          不含：新加坡至成都国际机票、个人旅行保险（必须购买）、个人消费、非团体晚宴餐食。
+          付款方式：PayNow（不收附加费）或Stripe。
+          出发前90天以上取消可全额退款；60天内取消定金不予退还。
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- gold rule -->
+  <div class="section-inner" style="max-width:1100px; margin:0 auto; padding:0 2rem;">
+    <span class="gold-rule-wide"></span>
+  </div>
+
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="section-inner" style="max-width:760px;">
+      <div class="reveal" style="margin-bottom:2.5rem;">
+        <p class="section-label en-only">Common questions</p>
+        <p class="section-label cn-only cn-body" style="letter-spacing:0.05em;">常见问题</p>
+        <h2 class="section-h2 en-only" id="faq-heading">Before you enquire.</h2>
+        <h2 class="section-h2 cn-only font-cn-display" id="faq-heading-cn" style="font-style:normal; letter-spacing:0.02em;">咨询前，您可能想了解。</h2>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+
+        <div class="faq-item">
+          <button class="faq-question en-only" onclick="toggleFaq(this)" aria-expanded="false">
+            Do I need prior experience with Tibet or Buddhism?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <button class="faq-question cn-only cn-body" onclick="toggleFaq(this)" aria-expanded="false" style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:1.05rem; letter-spacing:0.02em;">
+            我需要有西藏或佛教的相关经验吗？
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner en-only">No. What is required is genuine curiosity and a willingness to move at a considered pace. Prior knowledge of Buddhism or Tibet is welcome but not necessary.</p>
+            <p class="faq-answer-inner cn-only cn-body">不需要。所需的是真实的好奇心和顺应节奏的意愿。了解佛教或西藏是加分项，但并非必要。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question en-only" onclick="toggleFaq(this)" aria-expanded="false">
+            What fitness level is required?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <button class="faq-question cn-only cn-body" onclick="toggleFaq(this)" aria-expanded="false" style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:1.05rem; letter-spacing:0.02em;">
+            需要什么体能水平？
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner en-only">Moderate. Walking 3–5km daily on uneven terrain. No hiking or strenuous exertion. The main physical challenge is altitude, not fitness — most healthy adults manage well with proper acclimatisation.</p>
+            <p class="faq-answer-inner cn-only cn-body">中等水平。每天在崎岖地形上步行3至5公里，无需徒步或剧烈运动。主要的体力挑战是高原反应而非体能——大多数健康的成年人在充分适应后都能应对。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question en-only" onclick="toggleFaq(this)" aria-expanded="false">
+            What permits are required, and who handles them?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <button class="faq-question cn-only cn-body" onclick="toggleFaq(this)" aria-expanded="false" style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:1.05rem; letter-spacing:0.02em;">
+            需要哪些许可证？由谁办理？
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner en-only">All Tibet entry permits (Tibet Travel Permit, Alien's Travel Permit, Military Area Permit) are handled by our ground partner. You provide a passport copy 45 days before departure. That is all that is required from you.</p>
+            <p class="faq-answer-inner cn-only cn-body">所有西藏入境许可证（西藏旅行许可证、外国人旅行许可证、军事区许可证）均由我们的地面合作伙伴代为办理。您只需在出发前45天提供护照复印件，其余事宜由我们处理。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question en-only" onclick="toggleFaq(this)" aria-expanded="false">
+            Can I travel solo, without a partner?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <button class="faq-question cn-only cn-body" onclick="toggleFaq(this)" aria-expanded="false" style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:1.05rem; letter-spacing:0.02em;">
+            我可以单独出行吗？
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner en-only">Yes. Many travellers come alone. The single supplement (SGD 2,500) guarantees a private room throughout. Without it, you are matched with a same-gender participant for room sharing.</p>
+            <p class="faq-answer-inner cn-only cn-body">可以。许多旅行者独自参加。单人附加费（SGD 2,500）保证全程独立房间。若不选择此项，将与同性别参与者共享房间。</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question en-only" onclick="toggleFaq(this)" aria-expanded="false">
+            What is the cancellation policy?
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <button class="faq-question cn-only cn-body" onclick="toggleFaq(this)" aria-expanded="false" style="font-family:'Noto Serif SC','PingFang SC',serif; font-size:1.05rem; letter-spacing:0.02em;">
+            取消政策是什么？
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-answer">
+            <p class="faq-answer-inner en-only">Full refund if you cancel 90 or more days before departure. Deposit (SGD 3,000) forfeited if you cancel within 60 days. Full payment forfeited if you cancel within 30 days. We strongly recommend travel insurance that covers cancellation.</p>
+            <p class="faq-answer-inner cn-only cn-body">出发前90天以上取消可全额退款。出发前60天内取消，定金（SGD 3,000）不予退还。出发前30天内取消，全额款项不予退还。我们强烈建议购买涵盖取消条款的旅行保险。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- BOTTOM CTA -->
+  <section class="section bottom-cta" aria-labelledby="trip-cta-heading">
+    <div class="section-inner" style="max-width:720px;">
+      <div class="reveal">
+        <h2 class="cta-heading en-only" id="trip-cta-heading">
+          This journey has limited places.
+        </h2>
+        <h2 class="cta-heading cn-only font-cn-display" style="font-style:normal; letter-spacing:0.02em;" id="trip-cta-heading-cn">
+          这段旅程名额有限。
+        </h2>
+        <p style="font-size:0.95rem; color:rgba(245,240,232,0.55); line-height:1.8; margin-bottom:2.5rem;" class="en-only">
+          The group is capped at 10. When it fills, it closes.<br><br>
+          If you have read this and it feels right, I would like to hear from you. There is no commitment required. Just tell me what you are looking for.
+        </p>
+        <p style="font-size:0.9rem; color:rgba(245,240,232,0.55); line-height:1.9; margin-bottom:2.5rem; letter-spacing:0.02em; font-family:'Noto Sans SC',sans-serif;" class="cn-only">
+          团队上限10人。名额满额即关闭。<br><br>
+          如果您读完这些，感觉这就是您在寻找的，我希望听到您的声音。无需任何承诺。只需告诉我您在寻找什么。
+        </p>
+        <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
+          <a href="/enquire" class="btn-primary">
+            <span class="en-only">Apply for the Journey <span class="arrow">→</span></span>
+            <span class="cn-only cn-body">预约名额 <span class="arrow">→</span></span>
+          </a>
+          <p style="font-size:0.72rem; color:rgba(245,240,232,0.35); letter-spacing:0.08em;" class="en-only">Ethan responds personally within 24 hours.</p>
+          <p style="font-size:0.72rem; color:rgba(245,240,232,0.35); letter-spacing:0.05em; font-family:'Noto Sans SC',sans-serif;" class="cn-only">Ethan 将在24小时内亲自回复。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width:1100px; margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:2rem;">
+      <div>
+        <p class="footer-brand">Luminal Journeys</p>
+        <p class="footer-sub en-only">A division of Blue Miracle Inspiration Pte Ltd · Singapore</p>
+        <p class="footer-sub cn-only cn-body" style="letter-spacing:0.04em;">流明之旅 · Blue Miracle Inspiration Pte Ltd · 新加坡</p>
+      </div>
+      <nav aria-label="Footer navigation" style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+        <a href="/" class="footer-link en-only">Home</a>
+        <a href="/" class="footer-link cn-only cn-body">首页</a>
+        <a href="/about" class="footer-link en-only">About</a>
+        <a href="/about" class="footer-link cn-only cn-body">关于</a>
+        <a href="/enquire" class="footer-link en-only">Enquire</a>
+        <a href="/enquire" class="footer-link cn-only cn-body">咨询</a>
+        <a href="/privacy" class="footer-link en-only">Privacy</a>
+        <a href="/privacy" class="footer-link cn-only cn-body">隐私政策</a>
+        <a href="mailto:ethan@luminaljourneyscom" class="footer-link">ethan@luminaljourneyscom</a>
+      </nav>
+    </div>
+  </footer>
+
+
+  <script>
+    function setLang(lang) {
+      const html = document.documentElement
+      html.className = 'lang-' + lang
+      document.querySelectorAll('[id^="btn-en"], [id^="mob-btn-en"]').forEach(b => { b.classList.toggle('active', lang === 'en'); b.setAttribute('aria-pressed', lang === 'en'); })
+      document.querySelectorAll('[id^="btn-cn"], [id^="mob-btn-cn"]').forEach(b => { b.classList.toggle('active', lang === 'cn'); b.setAttribute('aria-pressed', lang === 'cn'); })
+      try { localStorage.setItem('lj-lang', lang) } catch(e) {}
+    }
+    try { const saved = localStorage.getItem('lj-lang'); if (saved === 'cn') setLang('cn'); } catch(e) {}
+
+    const navbar = document.getElementById('navbar')
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 40) }, { passive: true })
+
+    const hamburger = document.getElementById('hamburger')
+    const mobileNav = document.getElementById('mobile-nav')
+    function closeMobile() { hamburger.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false'); mobileNav.classList.remove('open'); mobileNav.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+    hamburger.addEventListener('click', () => { const isOpen = hamburger.classList.toggle('open'); hamburger.setAttribute('aria-expanded', isOpen); mobileNav.classList.toggle('open', isOpen); mobileNav.setAttribute('aria-hidden', !isOpen); document.body.style.overflow = isOpen ? 'hidden' : ''; })
+
+    const reveals = document.querySelectorAll('.reveal')
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }) }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' })
+    reveals.forEach(el => observer.observe(el))
+    setTimeout(() => { reveals.forEach(el => el.classList.add('visible')) }, 3000)
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item')
+      const isOpen = item.classList.toggle('open')
+      btn.setAttribute('aria-expanded', isOpen)
+    }
+  </script>
+
+</body>
+</html>
